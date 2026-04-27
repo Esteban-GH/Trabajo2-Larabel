@@ -30,57 +30,112 @@
         }
         .sidebar a:hover { background: rgba(255,255,255,0.2); }
         .sidebar a.active { background: rgba(255,255,255,0.25); }
-        .sidebar .logo { background: #0078d7; margin-bottom: 10px; font-size: 22px; }
-        .sidebar .spacer { flex: 1; }
-        .sidebar form button {
-            color: white; background: none; border: none;
-            width: 44px; height: 44px; font-size: 20px;
-            border-radius: 4px; cursor: pointer; transition: background 0.2s;
+        
+        .sidebar .logo { 
+            background: #0078d7; 
+            margin-bottom: 10px; 
+            display: flex;
+            flex-wrap: wrap;
+            width: 40px;
+            height: 40px;
+            padding: 8px;
+            gap: 2px;
         }
-        .sidebar form button:hover { background: rgba(255,255,255,0.2); }
-        .content-area { position: absolute; inset: 20px 80px 20px 20px; }
+        .win-block {
+            width: calc(50% - 2px);
+            height: calc(50% - 2px);
+            background: white;
+        }
+
+        .sidebar .spacer { flex: 1; }
+        .sidebar form {
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            padding-bottom: 10px;
+        }
+        .sidebar form button {
+            color: white; 
+            background: #e81123; 
+            border: none;
+            width: 42px; 
+            height: 42px; 
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 8px; 
+            cursor: pointer; 
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+        }
+        .sidebar form button:hover { 
+            background: #ff0000; 
+            transform: scale(1.05);
+        }
+        .content-area { 
+            position: absolute; 
+            inset: 20px 80px 20px 20px; 
+        }
+        .content-area:has(.app-window) {
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+        }
+        .desktop-icons {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        .desktop-icon {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-decoration: none;
+            color: white;
+            width: 80px;
+        }
+        .icon-box {
+            width: 55px;
+            height: 55px;
+            background: rgba(255,255,255,0.2);
+            border: 1px solid rgba(255,255,255,0.3);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            margin-bottom: 5px;
+            color: white;
+        }
+        .desktop-icon span {
+            font-size: 12px;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.8);
+            font-weight: bold;
+        }
         .app-window {
-            background: rgba(255,255,255,0.92); border-radius: 6px;
-            overflow: hidden; box-shadow: 0 4px 20px rgba(0,0,0,0.4); max-width: 750px;
+            background: #fff; 
+            border-radius: 6px;
+            overflow: hidden; 
+            box-shadow: 0 4px 25px rgba(0,0,0,0.5); 
+            width: 780px; 
+            min-height: 500px;
+            position: relative;
+            display: flex;
+            flex-direction: column;
         }
         .app-titlebar {
             background: #c8d8f0; padding: 10px 16px;
-            font-weight: bold; font-size: 15px;
+            font-weight: bold; font-size: 14px;
             border-bottom: 1px solid #a0b8d8;
             display: flex; align-items: center; justify-content: space-between;
         }
         .app-titlebar a.cerrar {
-            text-decoration: none; color: #555; font-size: 16px;
-            width: 24px; height: 24px; display: flex; align-items: center;
-            justify-content: center; border-radius: 3px;
+            text-decoration: none; color: #333; font-size: 16px;
+            width: 28px; height: 28px; display: flex; align-items: center;
+            justify-content: center; border-radius: 4px;
         }
         .app-titlebar a.cerrar:hover { background: #e81123; color: white; }
-        .desktop-icons { padding: 20px; }
-        .desktop-icon {
-            display: inline-flex; flex-direction: column; align-items: center;
-            width: 80px; margin-bottom: 10px; text-decoration: none;
-            color: white; text-shadow: 1px 1px 2px rgba(0,0,0,0.8);
-        }
-        .desktop-icon .icon-box {
-            width: 48px; height: 48px;
-            background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.3);
-            border-radius: 4px; display: flex; align-items: center; justify-content: center;
-            font-size: 24px; margin-bottom: 4px; transition: background 0.2s;
-        }
-        .desktop-icon:hover .icon-box { background: rgba(255,255,255,0.35); }
-        .desktop-icon span { font-size: 12px; text-align: center; }
-        .disk-indicator {
-            padding: 6px 8px; background: rgba(0,0,0,0.3);
-            border-radius: 4px; color: white; font-size: 11px; text-align: center;
-            width: 44px;
-        }
-        .disk-bar {
-            width: 100%; height: 4px; background: rgba(255,255,255,0.3);
-            border-radius: 2px; margin-top: 3px;
-        }
-        .disk-bar-fill { height: 100%; border-radius: 2px; background: #4caf50; }
-        .disk-bar-fill.warning { background: #ff9800; }
-        .disk-bar-fill.danger { background: #f44336; }
         .avatar-sidebar {
             font-size: 22px; width: 44px; height: 44px;
             display: flex; align-items: center; justify-content: center;
@@ -90,17 +145,9 @@
 </head>
 <body>
     @php
-        $totalSongs = auth()->user()->songs()->count();
-        $porcentaje = ($totalSongs / 3) * 100;
         $wallpaper = auth()->user()->wallpaper;
         $bgImage = '/wallpapers/' . $wallpaper . '.jpg';
-        $avatares = [
-            'avatar1' => '😀',
-            'avatar2' => '😎',
-            'avatar3' => '🤖',
-            'avatar4' => '👾',
-            'avatar5' => '🦊',
-        ];
+        $avatares = ['avatar1' => '😀', 'avatar2' => '😎', 'avatar3' => '🤖', 'avatar4' => '👾', 'avatar5' => '🦊'];
         $emojiAvatar = $avatares[auth()->user()->avatar] ?? '😀';
     @endphp
 
@@ -111,38 +158,26 @@
     </div>
 
     <nav class="sidebar">
-        <a href="{{ route('desktop') }}" class="logo {{ request()->routeIs('desktop') ? 'active' : '' }}" title="Inicio">⊞</a>
-        <a href="{{ route('lares') }}" class="{{ request()->routeIs('lares') ? 'active' : '' }}" title="Lares Downloads">⬇</a>
-        <a href="{{ route('musica') }}" class="{{ request()->routeIs('musica') ? 'active' : '' }}" title="Música">♪</a>
-        <a href="{{ route('juegos') }}" class="{{ request()->routeIs('juegos') ? 'active' : '' }}" title="Juegos">♞</a>
-        <a href="{{ route('panel') }}" class="{{ request()->routeIs('panel') ? 'active' : '' }}" title="Panel de control">⚙</a>
-
+        <a href="{{ route('desktop') }}" class="logo {{ request()->routeIs('desktop') ? 'active' : '' }}">
+            <div class="win-block"></div>
+            <div class="win-block"></div>
+            <div class="win-block"></div>
+            <div class="win-block"></div>
+        </a>
+        <a href="{{ route('lares') }}" class="{{ request()->routeIs('lares') ? 'active' : '' }}">⬇</a>
+        <a href="{{ route('musica') }}" class="{{ request()->routeIs('musica') ? 'active' : '' }}">♪</a>
+        <a href="{{ route('juegos') }}" class="{{ request()->routeIs('juegos') ? 'active' : '' }}">♞</a>
+        <a href="{{ route('panel') }}" class="{{ request()->routeIs('panel') ? 'active' : '' }}">⚙</a>
         <div class="spacer"></div>
-
-        {{-- Avatar + nombre --}}
-        <div style="display:flex;flex-direction:column;align-items:center;gap:3px;">
-            <div class="avatar-sidebar" title="{{ auth()->user()->name }}">
-                {{ $emojiAvatar }}
-            </div>
-            <span style="color:white;font-size:9px;text-align:center;width:54px;
-                overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">
+        <div style="display:flex;flex-direction:column;align-items:center;gap:3px;margin-bottom:15px;">
+            <div class="avatar-sidebar">{{ $emojiAvatar }}</div>
+            <span style="color:white;font-size:10px;text-align:center;width:54px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">
                 {{ auth()->user()->name }}
             </span>
         </div>
-
-        {{-- Indicador de disco --}}
-        <div class="disk-indicator">
-            {{ $totalSongs }}/3
-            <div class="disk-bar">
-                <div class="disk-bar-fill {{ $porcentaje >= 100 ? 'danger' : ($porcentaje >= 66 ? 'warning' : '') }}"
-                     style="width: {{ $porcentaje }}%"></div>
-            </div>
-        </div>
-
-        {{-- Cerrar sesión --}}
         <form method="POST" action="{{ route('logout') }}">
             @csrf
-            <button type="submit" title="Cerrar sesión">⏻</button>
+            <button type="submit" title="Cerrar Sesión">➜</button>
         </form>
     </nav>
 </body>
